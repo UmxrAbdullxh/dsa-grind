@@ -1,17 +1,11 @@
 class Solution:
     def removeKdigits(self, num: str, k: int) -> str:
-        if k == len(num):
-            return "0"
-        stack = []
-        for n in num:
-            while stack and k > 0 and stack[-1] > n:
+        stack = [] # monotonically decreasing?, should hold k digits
+        N = len(num)
+        res_len = N - k
+        for i, n in enumerate(num):
+            while(stack and int(stack[-1]) > int(n) and len(stack)-1 + N-i >= res_len):
                 stack.pop()
-                k = k-1
-            stack.append(n)
-
-        if k > 0:
-            stack = stack[:-k]
-
-        result = ''.join(stack).lstrip("0")
-        return result if result else "0"
-        
+            if len(stack) < res_len:
+                stack.append(n)
+        return "".join(stack).lstrip('0') or "0"
