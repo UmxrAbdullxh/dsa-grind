@@ -21,4 +21,3 @@ class Solution:
             avg_pass_ratio = c[0] / c[1]
             total_avg += avg_pass_ratio
         return total_avg / len(classes)
-        
